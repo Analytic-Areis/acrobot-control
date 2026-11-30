@@ -32,3 +32,22 @@ Requires MATLAB with the Control System Toolbox (`lqr`). Run from inside this `m
 | [50 5 10] | 29 of 40 |
 
 The Python/PyBullet value for [50 5 10] is 25 of 40; the swing-up is sensitive to the integrator, but both show the same gap.
+
+## Report figures
+
+Related figures are grouped into one script. Each script adds `../Shared Helpers/` to the path itself and writes vector PDF + PNG files to `Plots/Plots_Matlab/SwingUp/`.
+
+| Script | Figures | Shows | Runtime |
+| :--- | :--- | :--- | :--- |
+| `Acrobot_SwingUp_Simulations.m` | `SwingUp_Response`, `SwingUp_Recovery` | Swing-up from 3° (first catch 2.17 s); knocked off by a 0.8 rad/s kick at 8 s and re-caught at 9.74 s; phase portrait from (−10°, 20°). | ~30 s |
+| `Acrobot_SwingUp_Gain_Study.m` | `SwingUp_Gain_Study` | 144-design gain search, 40-start robustness, success map over (k₁, k₃), saturation study, chosen vs textbook gains. | ~3 min |
+
+Run in MATLAB from this folder by typing the script name, or from a terminal at the repo root:
+
+```bash
+matlab -batch "run('$PWD/MATLAB Codes/Swing-Up (Phase 4)/Acrobot_SwingUp_Simulations.m')"
+```
+
+```bash
+matlab -batch "run('$PWD/MATLAB Codes/Swing-Up (Phase 4)/Acrobot_SwingUp_Gain_Study.m')"
+```

@@ -24,9 +24,14 @@ Systems Thinking project. The acrobot is a two-link pendulum with a passive shou
 │   └── make_simulink_figures.m    exports the diagrams and the trajectories (results/*.csv)
 ├── MATLAB Codes
 │   ├── Modelling (Phase 1)        Acrobot_Phase1_Main.m: model, equilibria, linearization, linear simulation
+│   │                              Acrobot_Linear_vs_Nonlinear.m: report figure
 │   ├── Stability (Phase 2)        Acrobot_Phase2_Main.m: poles, zeros, ranks, stability, single-angle PD test
+│   │                              Acrobot_Stability_Analysis.m, Acrobot_Single_Angle_Feedback.m: report figures
 │   ├── Control (Phase 3)          Acrobot_Phase3_Main.m: LQR / pole placement / elbow PD, regions of attraction
-│   └── Swing-Up (Phase 4)         Acrobot_Phase4_Main.m: swing-up → LQR, 40-start robustness test
+│   │                              Acrobot_LQR_Design_and_Limits.m, Acrobot_Closed_Loop_Responses.m: report figures
+│   ├── Swing-Up (Phase 4)         Acrobot_Phase4_Main.m: swing-up → LQR, 40-start robustness test
+│   │                              Acrobot_SwingUp_Simulations.m, Acrobot_SwingUp_Gain_Study.m: report figures
+│   └── Shared Helpers             batch dynamics, RK4, closed-loop runner, ROA grid, plot style
 ├── Python Codes
 │   ├── acrobot_env.py             RL environment (Gymnasium), RLThenLQR / EnergyThenLQR
 │   ├── train.py                   SAC training (nominal, robust random-mass, hold-reward)
@@ -36,7 +41,7 @@ Systems Thinking project. The acrobot is a two-link pendulum with a passive shou
 │   ├── extensions/                realism_tests.py (noise, delay, friction, EKF) & statistics_200.py
 │   └── acrobot_phase{2_sim,3_design,4_design}.py   model, LQR, and swing-up dependencies for RL
 ├── Plots
-│   ├── Plots_Matlab               figures from the MATLAB scripts
+│   ├── Plots_Matlab               report figures of Phases 1–4: Modelling, Stability, Control, SwingUp (PDF + PNG)
 │   ├── Plots_Simulink
 │   │   ├── Diagrams               the four block diagrams
 │   │   ├── OpenLoop               OpenLoop_E1_JT, OpenLoop_E3_JT
@@ -60,7 +65,7 @@ Plot names follow `<Controller>_<Case>_<JT|Torque>.png`. JT = joint angles, Torq
 | Part | Result |
 |---|---|
 | Equilibria | four with τ = 0: E1 down-down (marginally stable), E2 down-up, E3 up-up, E4 up-down (unstable: 1, 2, 1 RHP poles) |
-| One measured angle | PD can never hold the upright (real RHP zero); observer + LQR can, from ≈1.4° only |
+| One measured angle | PD can never hold the upright (real RHP zero); observer + LQR can, from ≈1.35° only |
 | Full-state LQR at E3 | holds ≈6° (shoulder) / 13° (elbow) with 20 N m; the torque limit, not the tuning, sets this |
 | Other equilibria | E2 LQR 99.7% of rest positions, E4 LQR 35°/55°, elbow PD stabilises E1 |
 | Swing-up → LQR | 39 of 40 random starts, caught at 2.17 s from 3° |
@@ -73,6 +78,28 @@ Plot names follow `<Controller>_<Case>_<JT|Torque>.png`. JT = joint angles, Torq
 ## How to run
 
 **MATLAB** (R2025b, Control System Toolbox): open a folder in `MATLAB Codes` and run its `*_Main.m`. Each folder has the model files it needs.
+
+**Report figures, Phases 1–4** (MATLAB): related figures are grouped into one script each. Run from the repo root (or open the phase folder in MATLAB and type the script name):
+
+| Phase | Script | Figures |
+|---|---|---|
+| 1 | `Acrobot_Linear_vs_Nonlinear.m` | Linear_vs_Nonlinear |
+| 2 | `Acrobot_Stability_Analysis.m` | Stability_Chart, OpenLoop_Trajectories, Growth_and_Spectrum |
+| 2 | `Acrobot_Single_Angle_Feedback.m` | SingleAngle_PD, Observer_LQR |
+| 3 | `Acrobot_LQR_Design_and_Limits.m` | LQR_Weight_Selection, Region_of_Attraction |
+| 3 | `Acrobot_Closed_Loop_Responses.m` | Upright_LQR_Response, Other_Equilibria |
+| 4 | `Acrobot_SwingUp_Simulations.m` | SwingUp_Response, SwingUp_Recovery |
+| 4 | `Acrobot_SwingUp_Gain_Study.m` | SwingUp_Gain_Study |
+
+```bash
+matlab -batch "run('$PWD/MATLAB Codes/Modelling (Phase 1)/Acrobot_Linear_vs_Nonlinear.m')"
+matlab -batch "run('$PWD/MATLAB Codes/Stability (Phase 2)/Acrobot_Stability_Analysis.m')"
+matlab -batch "run('$PWD/MATLAB Codes/Stability (Phase 2)/Acrobot_Single_Angle_Feedback.m')"
+matlab -batch "run('$PWD/MATLAB Codes/Control (Phase 3)/Acrobot_LQR_Design_and_Limits.m')"
+matlab -batch "run('$PWD/MATLAB Codes/Control (Phase 3)/Acrobot_Closed_Loop_Responses.m')"
+matlab -batch "run('$PWD/MATLAB Codes/Swing-Up (Phase 4)/Acrobot_SwingUp_Simulations.m')"
+matlab -batch "run('$PWD/MATLAB Codes/Swing-Up (Phase 4)/Acrobot_SwingUp_Gain_Study.m')"
+```
 
 **Simulink** (Simulink + Control System Toolbox): from `Simulink Models`, run
 

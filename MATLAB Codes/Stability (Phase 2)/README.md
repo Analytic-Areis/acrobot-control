@@ -41,3 +41,22 @@ E1 stays bounded: max |q1| = 10.00° over 20 s, never decaying.
 | :--- | :--- | :--- |
 | q1 | 0.962 | Kp = −15, Kd = 0 |
 | q2 | 2.294 | Kp = 400, Kd = 150 |
+
+## Report figures
+
+Related figures are grouped into one script. Each script adds `../Shared Helpers/` to the path itself and writes vector PDF + PNG files to `Plots/Plots_Matlab/Stability/`.
+
+| Script | Figures | Shows | Runtime |
+| :--- | :--- | :--- | :--- |
+| `Acrobot_Stability_Analysis.m` | `Stability_Chart`, `OpenLoop_Trajectories`, `Growth_and_Spectrum` | Where each equilibrium sits in the (tr P, det P) plane and the Hessian of U; free response in the (δq₁, δq₂) plane with the unstable eigenvector; growth of a tiny offset vs the RHP pole (E₂ 3.171, E₃ 6.088, E₄ 4.294 1/s) and the E₁ spectrum. | ~30 s |
+| `Acrobot_Single_Angle_Feedback.m` | `SingleAngle_PD`, `Observer_LQR` | PD on one angle at E₃ over the (K_p, K_d) plane (never stable) with a nonlinear run; observer + LQR from one angle, largest offset held 1.35° (q₁), 0.26° (q₂), 4.64° (full state). | ~1 min |
+
+Run in MATLAB from this folder by typing the script name, or from a terminal at the repo root:
+
+```bash
+matlab -batch "run('$PWD/MATLAB Codes/Stability (Phase 2)/Acrobot_Stability_Analysis.m')"
+```
+
+```bash
+matlab -batch "run('$PWD/MATLAB Codes/Stability (Phase 2)/Acrobot_Single_Angle_Feedback.m')"
+```

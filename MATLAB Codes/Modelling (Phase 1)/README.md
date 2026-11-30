@@ -43,3 +43,17 @@ Run everything from inside this `code/` folder.
 - E₁, Δq(0) = (0.1, −0.1) rad: max error ≈ 1.0° (q₁), 2.0° (q₂) over 8 s.
 - E₃, Δq₁(0) = 10⁻³ rad: relative error ≈ 0.02 % when |Δq₁| = 1° (t ≈ 0.80 s); ≈ 0.37° when |Δq₁| = 10° (t ≈ 1.20 s).
 - Energy drift with τ = 0 over 20 s: ~10⁻⁸ relative or smaller.
+
+## Report figures
+
+Related figures are grouped into one script. Each script adds `../Shared Helpers/` to the path itself and writes vector PDF + PNG files to `Plots/Plots_Matlab/Modelling/`.
+
+| Script | Figures | Shows | Runtime |
+| :--- | :--- | :--- | :--- |
+| `Acrobot_Linear_vs_Nonlinear.m` | `Linear_vs_Nonlinear` | Free response near E₁ and E₃, nonlinear (`ode45`) vs linear (`expm`), and the error of the linear model against the size of the offset; prints the energy drift with τ = 0 (≈ 4 × 10⁻¹⁰ J over 60 s). | ~10 s |
+
+Run in MATLAB from this folder by typing the script name, or from a terminal at the repo root:
+
+```bash
+matlab -batch "run('$PWD/MATLAB Codes/Modelling (Phase 1)/Acrobot_Linear_vs_Nonlinear.m')"
+```

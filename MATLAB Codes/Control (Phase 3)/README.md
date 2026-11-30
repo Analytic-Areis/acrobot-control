@@ -45,3 +45,22 @@ Requires MATLAB with the Control System Toolbox (`lqr`, `place`). Run everything
 | E1 elbow PD | (60°, −60°) | held | 5.28 |
 
 **Regions of attraction** (coarse grid): E3 27.0% of ±40°, E2 99.4% of ±180°, E4 20.8% of ±180°. The report's finer Python grid gives 26.1%, 99.7% and 20.5%.
+
+## Report figures
+
+Related figures are grouped into one script. Each script adds `../Shared Helpers/` to the path itself and writes vector PDF + PNG files to `Plots/Plots_Matlab/Control/`.
+
+| Script | Figures | Shows | Runtime |
+| :--- | :--- | :--- | :--- |
+| `Acrobot_LQR_Design_and_Limits.m` | `LQR_Weight_Selection`, `Region_of_Attraction` | Recovered share and fastest pole against R; region-of-attraction maps with the guaranteed ellipse; prints the "how far" table (E₃ LQR 26.1 %, 6°/13°; E₂ 99.7 %; E₄ 20.5 %, 35°/55°; E₁ PD 77.7 %). | ~3 min |
+| `Acrobot_Closed_Loop_Responses.m` | `Upright_LQR_Response`, `Other_Equilibria` | E₃ LQR and pole placement from 2°, held from 5.5° / lost from 7.5°, centre-of-mass offset (−10°, 25°); E₂ and E₄ LQR, E₁ elbow PD and its Lyapunov function V_c; prints gains, poles, settling times and peak torques. | ~30 s |
+
+Run in MATLAB from this folder by typing the script name, or from a terminal at the repo root:
+
+```bash
+matlab -batch "run('$PWD/MATLAB Codes/Control (Phase 3)/Acrobot_LQR_Design_and_Limits.m')"
+```
+
+```bash
+matlab -batch "run('$PWD/MATLAB Codes/Control (Phase 3)/Acrobot_Closed_Loop_Responses.m')"
+```
