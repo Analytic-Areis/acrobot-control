@@ -39,6 +39,7 @@ The energy controller scores 35/40 here, not Phase 4's 39/40, because this test 
 | `acrobot_phase2_sim.py` | core nonlinear model, linearization, and PyBullet `AcrobotSim` (also runs the Phase 2 interactive simulator) |
 | `acrobot_phase3_design.py` | LQR / pole-placement controller designs and vectorized RK4 |
 | `acrobot_phase4_design.py` | Phase 4 energy swing-up and `SwingUpLQR` catch controller |
+| `extensions/` | `realism_tests.py` (noise, sampling, delay, friction, EKF) and `statistics_200.py` (200-start benchmarks) |
 
 ## Training details
 

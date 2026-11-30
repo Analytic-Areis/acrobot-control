@@ -33,6 +33,7 @@ Systems Thinking project. The acrobot is a two-link pendulum with a passive shou
 │   ├── evaluate.py                40-start & mass-robustness benchmark + PyBullet check
 │   ├── check_hold_pybullet.py     PyBullet check of the hold-reward policy
 │   ├── policies/                  trained SAC models (sac_swingup*.zip)
+│   ├── extensions/                realism_tests.py (noise, delay, friction, EKF) & statistics_200.py
 │   └── acrobot_phase{2_sim,3_design,4_design}.py   model, LQR, and swing-up dependencies for RL
 ├── Plots
 │   ├── Plots_Matlab               figures from the MATLAB scripts
