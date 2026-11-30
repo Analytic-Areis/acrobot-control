@@ -35,19 +35,19 @@ The Python/PyBullet value for [50 5 10] is 25 of 40; the swing-up is sensitive t
 
 ## Report figures
 
-Related figures are grouped into one script. Each script adds `../Shared Helpers/` to the path itself and writes vector PDF + PNG files to `Plots/Plots_Matlab/SwingUp/`.
+Related figures are grouped into one script. Each script adds `../Shared Helpers/` to the path itself, opens every figure on screen, and also saves it as vector PDF + PNG to `Plots/Plots_Matlab/SwingUp/`.
 
 | Script | Figures | Shows | Runtime |
 | :--- | :--- | :--- | :--- |
 | `Acrobot_SwingUp_Simulations.m` | `SwingUp_Response`, `SwingUp_Recovery` | Swing-up from 3° (first catch 2.17 s); knocked off by a 0.8 rad/s kick at 8 s and re-caught at 9.74 s; phase portrait from (−10°, 20°). | ~30 s |
 | `Acrobot_SwingUp_Gain_Study.m` | `SwingUp_Gain_Study` | 144-design gain search, 40-start robustness, success map over (k₁, k₃), saturation study, chosen vs textbook gains. | ~3 min |
 
-Run in MATLAB from this folder by typing the script name, or from a terminal at the repo root:
+Run in MATLAB from this folder by typing the script name, or from a terminal at the repo root (this opens MATLAB with the figures; use `-batch` instead of `-r` to only save the files):
 
 ```bash
-matlab -batch "run('$PWD/MATLAB Codes/Swing-Up (Phase 4)/Acrobot_SwingUp_Simulations.m')"
+matlab -r "run('$PWD/MATLAB Codes/Swing-Up (Phase 4)/Acrobot_SwingUp_Simulations.m')"
 ```
 
 ```bash
-matlab -batch "run('$PWD/MATLAB Codes/Swing-Up (Phase 4)/Acrobot_SwingUp_Gain_Study.m')"
+matlab -r "run('$PWD/MATLAB Codes/Swing-Up (Phase 4)/Acrobot_SwingUp_Gain_Study.m')"
 ```

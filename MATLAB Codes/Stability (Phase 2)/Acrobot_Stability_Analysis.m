@@ -5,9 +5,9 @@
 %     3. Growth_and_Spectrum
 %   and prints every number the report quotes from them. Runtime about 30 s.
 %
-%   Run in MATLAB from this folder:   Acrobot_Stability_Analysis
-%   or from a terminal at the repo root:
-%     matlab -batch "run('$PWD/MATLAB Codes/Stability (Phase 2)/Acrobot_Stability_Analysis.m')"
+%   The figures open on screen and are also saved. Run in MATLAB from this folder:   Acrobot_Stability_Analysis
+%   or from a terminal at the repo root (opens MATLAB with the figures):
+%     matlab -r "run('$PWD/MATLAB Codes/Stability (Phase 2)/Acrobot_Stability_Analysis.m')"
 
 clear; here = fileparts(mfilename('fullpath'));
 addpath(fullfile(here, '..', 'Shared Helpers'));

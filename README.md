@@ -79,7 +79,7 @@ Plot names follow `<Controller>_<Case>_<JT|Torque>.png`. JT = joint angles, Torq
 
 **MATLAB** (R2025b, Control System Toolbox): open a folder in `MATLAB Codes` and run its `*_Main.m`. Each folder has the model files it needs.
 
-**Report figures, Phases 1–4** (MATLAB): related figures are grouped into one script each. Run from the repo root (or open the phase folder in MATLAB and type the script name):
+**Report figures, Phases 1–4** (MATLAB): related figures are grouped into one script each. Every figure opens on screen and is also saved (PDF + PNG) to `Plots/Plots_Matlab/`. Run from the repo root (each command opens MATLAB with the figures; use `-batch` instead of `-r` to only save the files), or open the phase folder in MATLAB and type the script name:
 
 | Phase | Script | Figures |
 |---|---|---|
@@ -92,13 +92,13 @@ Plot names follow `<Controller>_<Case>_<JT|Torque>.png`. JT = joint angles, Torq
 | 4 | `Acrobot_SwingUp_Gain_Study.m` | SwingUp_Gain_Study |
 
 ```bash
-matlab -batch "run('$PWD/MATLAB Codes/Modelling (Phase 1)/Acrobot_Linear_vs_Nonlinear.m')"
-matlab -batch "run('$PWD/MATLAB Codes/Stability (Phase 2)/Acrobot_Stability_Analysis.m')"
-matlab -batch "run('$PWD/MATLAB Codes/Stability (Phase 2)/Acrobot_Single_Angle_Feedback.m')"
-matlab -batch "run('$PWD/MATLAB Codes/Control (Phase 3)/Acrobot_LQR_Design_and_Limits.m')"
-matlab -batch "run('$PWD/MATLAB Codes/Control (Phase 3)/Acrobot_Closed_Loop_Responses.m')"
-matlab -batch "run('$PWD/MATLAB Codes/Swing-Up (Phase 4)/Acrobot_SwingUp_Simulations.m')"
-matlab -batch "run('$PWD/MATLAB Codes/Swing-Up (Phase 4)/Acrobot_SwingUp_Gain_Study.m')"
+matlab -r "run('$PWD/MATLAB Codes/Modelling (Phase 1)/Acrobot_Linear_vs_Nonlinear.m')"
+matlab -r "run('$PWD/MATLAB Codes/Stability (Phase 2)/Acrobot_Stability_Analysis.m')"
+matlab -r "run('$PWD/MATLAB Codes/Stability (Phase 2)/Acrobot_Single_Angle_Feedback.m')"
+matlab -r "run('$PWD/MATLAB Codes/Control (Phase 3)/Acrobot_LQR_Design_and_Limits.m')"
+matlab -r "run('$PWD/MATLAB Codes/Control (Phase 3)/Acrobot_Closed_Loop_Responses.m')"
+matlab -r "run('$PWD/MATLAB Codes/Swing-Up (Phase 4)/Acrobot_SwingUp_Simulations.m')"
+matlab -r "run('$PWD/MATLAB Codes/Swing-Up (Phase 4)/Acrobot_SwingUp_Gain_Study.m')"
 ```
 
 **Simulink** (Simulink + Control System Toolbox): from `Simulink Models`, run

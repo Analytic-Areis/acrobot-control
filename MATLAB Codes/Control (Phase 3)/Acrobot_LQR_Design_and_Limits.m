@@ -4,9 +4,9 @@
 %     2. Region_of_Attraction
 %   and prints every number the report quotes from them. Runtime about 3 minutes.
 %
-%   Run in MATLAB from this folder:   Acrobot_LQR_Design_and_Limits
-%   or from a terminal at the repo root:
-%     matlab -batch "run('$PWD/MATLAB Codes/Control (Phase 3)/Acrobot_LQR_Design_and_Limits.m')"
+%   The figures open on screen and are also saved. Run in MATLAB from this folder:   Acrobot_LQR_Design_and_Limits
+%   or from a terminal at the repo root (opens MATLAB with the figures):
+%     matlab -r "run('$PWD/MATLAB Codes/Control (Phase 3)/Acrobot_LQR_Design_and_Limits.m')"
 
 clear; here = fileparts(mfilename('fullpath'));
 addpath(fullfile(here, '..', 'Shared Helpers'));
@@ -87,23 +87,36 @@ for k = 1:5
     fprintf('                   largest shoulder kick recovered: %.2f rad/s\n', reach(okw, w));
 end
 
-ttl = {'(a) E_3, LQR', '(b) E_3, pole placement', '(c) E_2, LQR', '(d) E_4, LQR'};
-[fig, tl] = New_Figure(7.2, 2.35, 1, 4);
+% Look of this figure: green = recovered, pink = lost, blue = guaranteed ellipse,
+% black dashed = centre of mass over the pivot; serif (LaTeX) text, boxed axes.
+green = [0.733 0.969 0.816]; pink = [0.996 0.886 0.886]; blue = [0.114 0.306 0.847];
+ttl = {'(a) $E_3$, LQR', '(b) $E_3$, pole placement', '(c) $E_2$, LQR', '(d) $E_4$, LQR'};
+[fig, tl] = New_Figure(7.2, 2.25, 1, 4);
 for k = 1:4
     d = D(k); g = maps{k}.g; ok = maps{k}.ok;
     ax = nexttile(tl); hold(ax, 'on');
-    imagesc(ax, g, g, double(ok)); colormap(ax, [C.bad; C.ok]); clim(ax, [0 1]); axis(ax, 'xy');
+    Draw_Map(ax, g, ok, pink, green);
     xs = linspace(-g(end), g(end), 50);
-    plot(ax, xs, com_line(d.eq, xs), '--', 'Color', C.grey, 'LineWidth', 0.9);
+    hc = plot(ax, xs, com_line(d.eq, xs), 'k--', 'LineWidth', 0.7);
     if ~isempty(d.S)
         [aa, bb] = meshgrid(deg2rad(g), deg2rad(g));
         V = d.S(1, 1)*aa.^2 + 2*d.S(1, 2)*aa.*bb + d.S(2, 2)*bb.^2;
-        contour(ax, g, g, V, [d.c d.c], 'Color', C.navy, 'LineWidth', 1.3);
+        contour(ax, g, g, V, [d.c d.c], 'Color', blue, 'LineWidth', 1.2);
     end
-    axis(ax, 'equal'); xlim(ax, g([1 end])); ylim(ax, g([1 end]));
-    set(ax, 'Layer', 'top', 'XGrid', 'off', 'YGrid', 'off', 'Box', 'on');
-    title(ax, sprintf('%s: %.0f%%', ttl{k}, 100*mean(ok(:))));
-    xlabel(ax, '\deltaq_1(0) [deg]'); if k == 1, ylabel(ax, '\deltaq_2(0) [deg]'); end
+    axis(ax, 'square'); xlim(ax, g([1 end])); ylim(ax, g([1 end]));
+    if g(end) > 100, tk = [-100 0 100]; else, tk = -40:20:40; end
+    set(ax, 'XTick', tk, 'YTick', tk, 'Layer', 'top', 'XGrid', 'off', 'YGrid', 'off', 'Box', 'on', ...
+            'TickDir', 'in', 'TickLabelInterpreter', 'latex', 'FontSize', 8.5, 'LineWidth', 0.8, ...
+            'XTickLabelRotation', 0);
+    pct = round(100*mean(ok(:)), 1); r = round(pct);          % whole percent, ties to even (20.5 -> 20)
+    if abs(pct - floor(pct) - 0.5) < 1e-9 && mod(floor(pct), 2) == 0, r = floor(pct); end
+    title(ax, sprintf('%s: %d\\%%', ttl{k}, r), 'Interpreter', 'latex', 'FontSize', 9.5);
+    xlabel(ax, '$\tilde q_1(0)$ [deg]', 'Interpreter', 'latex');
+    if k == 1
+        ylabel(ax, '$\tilde q_2(0)$ [deg]', 'Interpreter', 'latex');
+        legend(ax, hc, {'CoM over pivot'}, 'Interpreter', 'latex', 'Location', 'northeast', ...
+               'Box', 'on', 'FontSize', 6.5);
+    end
 end
 Save_Figure(fig, 'Control', 'Region_of_Attraction');
 
@@ -131,4 +144,17 @@ function best = com_reach(eq, ok, g)
         [~, ja] = min(abs(g + a)); [~, jb] = min(abs(g + b));
         if ok(ib, ia) && ok(jb, ja), best = hypot(a, b); else, break; end
     end
+end
+
+function Draw_Map(ax, g, ok, bg, fg)
+% Recovered cells as one vector patch (fg) on a bg background. Each cell is
+% drawn 2% oversize so neighbouring cells overlap and no hairline seams show.
+    h = (g(2) - g(1))/2*1.02;
+    [J, I] = meshgrid(g, g);
+    x = J(ok); y = I(ok); n = numel(x);
+    V = [x - h, y - h; x + h, y - h; x + h, y + h; x - h, y + h];
+    F = (1:n).' + [0 n 2*n 3*n];
+    patch(ax, [g(1) g(end) g(end) g(1)] + [-h h h -h], [g(1) g(1) g(end) g(end)] + [-h -h h h], bg, ...
+          'EdgeColor', 'none', 'HandleVisibility', 'off');
+    patch(ax, 'Faces', F, 'Vertices', V, 'FaceColor', fg, 'EdgeColor', 'none', 'HandleVisibility', 'off');
 end

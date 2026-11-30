@@ -4,9 +4,9 @@
 %     2. Observer_LQR
 %   and prints every number the report quotes from them. Runtime about 1 minute.
 %
-%   Run in MATLAB from this folder:   Acrobot_Single_Angle_Feedback
-%   or from a terminal at the repo root:
-%     matlab -batch "run('$PWD/MATLAB Codes/Stability (Phase 2)/Acrobot_Single_Angle_Feedback.m')"
+%   The figures open on screen and are also saved. Run in MATLAB from this folder:   Acrobot_Single_Angle_Feedback
+%   or from a terminal at the repo root (opens MATLAB with the figures):
+%     matlab -r "run('$PWD/MATLAB Codes/Stability (Phase 2)/Acrobot_Single_Angle_Feedback.m')"
 
 clear; here = fileparts(mfilename('fullpath'));
 addpath(fullfile(here, '..', 'Shared Helpers'));

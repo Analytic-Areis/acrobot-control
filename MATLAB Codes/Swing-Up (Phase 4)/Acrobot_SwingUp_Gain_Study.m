@@ -10,9 +10,9 @@
 %   Output: Plots/Plots_Matlab/SwingUp/SwingUp_Gain_Study.{pdf,png}
 %   Runtime about 3 minutes.
 %
-%   Run in MATLAB from this folder:   Acrobot_SwingUp_Gain_Study
-%   or from a terminal at the repo root:
-%     matlab -batch "run('$PWD/MATLAB Codes/Swing-Up (Phase 4)/Acrobot_SwingUp_Gain_Study.m')"
+%   The figures open on screen and are also saved. Run in MATLAB from this folder:   Acrobot_SwingUp_Gain_Study
+%   or from a terminal at the repo root (opens MATLAB with the figures):
+%     matlab -r "run('$PWD/MATLAB Codes/Swing-Up (Phase 4)/Acrobot_SwingUp_Gain_Study.m')"
 
 clear; here = fileparts(mfilename('fullpath'));
 addpath(fullfile(here, '..', 'Shared Helpers'));

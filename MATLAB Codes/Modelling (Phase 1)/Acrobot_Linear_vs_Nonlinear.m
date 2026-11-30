@@ -6,9 +6,9 @@
 %   Output: Plots/Plots_Matlab/Modelling/Linear_vs_Nonlinear.{pdf,png}
 %   Runtime about 10 s.
 %
-%   Run in MATLAB from this folder:   Acrobot_Linear_vs_Nonlinear
-%   or from a terminal at the repo root:
-%     matlab -batch "run('$PWD/MATLAB Codes/Modelling (Phase 1)/Acrobot_Linear_vs_Nonlinear.m')"
+%   The figures open on screen and are also saved. Run in MATLAB from this folder:   Acrobot_Linear_vs_Nonlinear
+%   or from a terminal at the repo root (opens MATLAB with the figures):
+%     matlab -r "run('$PWD/MATLAB Codes/Modelling (Phase 1)/Acrobot_Linear_vs_Nonlinear.m')"
 
 clear; here = fileparts(mfilename('fullpath'));
 addpath(fullfile(here, '..', 'Shared Helpers'));

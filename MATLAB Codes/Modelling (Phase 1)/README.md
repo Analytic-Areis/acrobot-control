@@ -46,14 +46,14 @@ Run everything from inside this `code/` folder.
 
 ## Report figures
 
-Related figures are grouped into one script. Each script adds `../Shared Helpers/` to the path itself and writes vector PDF + PNG files to `Plots/Plots_Matlab/Modelling/`.
+Related figures are grouped into one script. Each script adds `../Shared Helpers/` to the path itself, opens every figure on screen, and also saves it as vector PDF + PNG to `Plots/Plots_Matlab/Modelling/`.
 
 | Script | Figures | Shows | Runtime |
 | :--- | :--- | :--- | :--- |
 | `Acrobot_Linear_vs_Nonlinear.m` | `Linear_vs_Nonlinear` | Free response near E₁ and E₃, nonlinear (`ode45`) vs linear (`expm`), and the error of the linear model against the size of the offset; prints the energy drift with τ = 0 (≈ 4 × 10⁻¹⁰ J over 60 s). | ~10 s |
 
-Run in MATLAB from this folder by typing the script name, or from a terminal at the repo root:
+Run in MATLAB from this folder by typing the script name, or from a terminal at the repo root (this opens MATLAB with the figures; use `-batch` instead of `-r` to only save the files):
 
 ```bash
-matlab -batch "run('$PWD/MATLAB Codes/Modelling (Phase 1)/Acrobot_Linear_vs_Nonlinear.m')"
+matlab -r "run('$PWD/MATLAB Codes/Modelling (Phase 1)/Acrobot_Linear_vs_Nonlinear.m')"
 ```
