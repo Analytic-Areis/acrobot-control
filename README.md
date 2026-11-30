@@ -21,32 +21,30 @@ Systems Thinking project. The acrobot is a two-link pendulum with a passive shou
 │   ├── Acrobot_SwingUp.slx        energy swing-up → LQR catch
 │   ├── build_simulink_models.m    builds the four models from script
 │   ├── run_simulink_models.m      runs 15 checks (all PASS)
-│   ├── make_simulink_figures.m    exports the diagrams and the trajectories (results/*.csv)
-│   ├── plot_simulink_results.py   per-case plots (Plots/Plots_Simulink)
-│   └── compare_with_python.py     cross-check against the Python model
+│   └── make_simulink_figures.m    exports the diagrams and the trajectories (results/*.csv)
 ├── MATLAB Codes
 │   ├── Modelling (Phase 1)        Acrobot_Phase1_Main.m: model, equilibria, linearization, linear simulation
 │   ├── Stability (Phase 2)        Acrobot_Phase2_Main.m: poles, zeros, ranks, stability, single-angle PD test
 │   ├── Control (Phase 3)          Acrobot_Phase3_Main.m: LQR / pole placement / elbow PD, regions of attraction
 │   └── Swing-Up (Phase 4)         Acrobot_Phase4_Main.m: swing-up → LQR, 40-start robustness test
 ├── Python Codes
-│   ├── phase2                     PyBullet model + interactive dashboard, stability results
-│   ├── phase3                     controller design + dashboard
-│   ├── phase4                     swing-up + dashboard, record_dashboard.py (dashboard video)
-│   ├── phase5_rl                  RL environment, SAC training, evaluation, trained policies (incl. hold-reward policy)
-│   └── extensions                 realism tests (noise, sampling, delay, friction, EKF), 200-start statistics
+│   ├── acrobot_env.py             RL environment (Gymnasium), RLThenLQR / EnergyThenLQR
+│   ├── train.py                   SAC training (nominal, robust random-mass, hold-reward)
+│   ├── evaluate.py                40-start & mass-robustness benchmark + PyBullet check
+│   ├── check_hold_pybullet.py     PyBullet check of the hold-reward policy
+│   ├── policies/                  trained SAC models (sac_swingup*.zip)
+│   └── acrobot_phase{2_sim,3_design,4_design}.py   model, LQR, and swing-up dependencies for RL
 ├── Plots
 │   ├── Plots_Matlab               figures from the MATLAB scripts
-│   │   ├── Stability, Control, SwingUp
 │   ├── Plots_Simulink
 │   │   ├── Diagrams               the four block diagrams
 │   │   ├── OpenLoop               OpenLoop_E1_JT, OpenLoop_E3_JT
 │   │   ├── LQR                    LQR_E3_<2|5.5|7.5>deg_JT / _Torque
 │   │   ├── SwingUp                SwingUp_3deg_JT / _Torque, SwingUp_Snapshots
-│   │   └── Comparison             Simulink_vs_Python
+│   │   └── Simulink_vs_Python.png
 │   └── Plots_Python               figures from the Python / PyBullet simulations
 │       ├── Modelling, Stability, Control, SwingUp, RL (incl. Statistics_200_Starts)
-│       ├── Realism                noise, sampling, delay, friction, EKF
+│       ├── Realism_Noise_Sampling_Delay_Friction.png
 │       └── Dashboard              screenshots of the interactive dashboards
 └── Videos
     ├── Phase1_Model_and_Equilibria.mp4 … Phase4_SwingUp_2K.mp4   Manim animations
@@ -84,10 +82,8 @@ run_simulink_models     % 15 checks, all PASS
 
 Each model can also be opened and run by hand after setting its workspace inputs (see `Simulink Models/README.md`).
 
-**Python** (Python 3 with `numpy`, `scipy`, `matplotlib`, `pybullet`; plus `stable-baselines3` for RL): create the virtual environment described in `Python Codes/phase2/README.md`, then for example, from `Python Codes/phase4`:
+**Python (RL)** (Python 3.10+ with `numpy`, `scipy`, `matplotlib`, `pybullet`, `gymnasium`, `stable-baselines3`, `torch`): from `Python Codes`:
 
 ```bash
-../phase2/.venv/bin/python acrobot_phase4_sim.py
+python evaluate.py
 ```
-
-The Python folders import from each other (`phase4` → `phase3` → `phase2`), so keep them side by side. The MATLAB and Simulink files that the Python READMEs mention are in `MATLAB Codes` and `Simulink Models` here.

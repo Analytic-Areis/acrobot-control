@@ -34,11 +34,11 @@ The energy controller scores 35/40 here, not Phase 4's 39/40, because this test 
 |---|---|
 | `acrobot_env.py` | Gymnasium environment (mass-parametric model, reward, catch zone) and the `RLThenLQR` / `EnergyThenLQR` controllers |
 | `train.py` | SAC training: `train.py 1000000` → `policies/sac_swingup.zip`; `train.py 2000000 --robust` → `policies/sac_swingup_robust.zip`; `train.py 2000000 --hold` → `policies/sac_swingup_hold.zip` (robust policy whose catch bonus is paid only if the LQR then holds the arm for 1 s) (each with its `training_log*.json`) |
-| `evaluate.py` | all three swing-ups: 40 starts × five link masses (0.6–1.4 kg), hand-over counts, PyBullet runs; writes `results.json`, `fig_compare.pdf`, `video_data.npz` |
-| `plot_training.py` | learning curves of both policies and the PyBullet runs; writes `fig_training.pdf` |
-| `manim-sim/rl_vs_energy.py` | Explanatory comparison video; rendered: `RL_vs_Energy_SwingUp_2K.mp4` |
-| `Phase5_Report.pdf` | the Phase 5 report (copied here when the reports are rebuilt in `final_submission/report_source`) |
-| `run_pipeline.sh` | Runs everything in order: `bash run_pipeline.sh 1000000` (training ~12 + 26 min, evaluation ~8 min, video ~5 min) |
+| `evaluate.py` | all three swing-ups: 40 starts × five link masses (0.6–1.4 kg), hand-over counts, PyBullet runs; writes `results.json` |
+| `check_hold_pybullet.py` | PyBullet verification of `policies/sac_swingup_hold.zip` |
+| `acrobot_phase2_sim.py` | core nonlinear model, linearization, and PyBullet `AcrobotSim` (also runs the Phase 2 interactive simulator) |
+| `acrobot_phase3_design.py` | LQR / pole-placement controller designs and vectorized RK4 |
+| `acrobot_phase4_design.py` | Phase 4 energy swing-up and `SwingUpLQR` catch controller |
 
 ## Training details
 
@@ -47,4 +47,4 @@ The energy controller scores 35/40 here, not Phase 4's 39/40, because this test 
 - **Action:** τ = 20·a, with a ∈ [−1, 1], held for 20 ms.
 - **Reward:** −(E−E_top)²/E_top² − 0.3(1+cos q1) − 0.1(1−cos q2) − 0.001(τ/20)², plus 100 on reaching the catch zone (the episode then ends).
 
-Uses the Phase 2 virtual environment (`../phase2/.venv`) with `gymnasium`, `stable-baselines3` and `torch` added.
+Requires Python 3.10+ with `numpy`, `scipy`, `matplotlib`, `pybullet`, `gymnasium`, `stable-baselines3`, and `torch`.

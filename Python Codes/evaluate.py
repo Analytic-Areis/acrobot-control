@@ -4,16 +4,16 @@ Compare three swing-ups that all hand over to the same Phase 3 LQR:
   rl         SAC policy trained on 1 kg links only
   rl_robust  SAC policy trained on random masses (0.7-1.3 kg) that also sees the missing energy
 
-    ../phase2/.venv/bin/python evaluate.py
+    python evaluate.py
 
 1. 40 random starts near hanging (same as Phase 4), nominal model (RK4, 2 ms):
    share held, time to first catch, time at the torque limit, energy used.
 2. Robustness: same starts with the link masses changed by -20% / +20% (inside the
    robust policy's 0.7-1.3 kg training range) and -40% / +40% (outside it).
    All controllers still assume the nominal 1 kg model.
-3. PyBullet runs from the same start for the video and plots.
+3. PyBullet verification runs from the 3 deg start.
 
-Writes results.json, fig_compare.pdf and video_data.npz.
+Writes results.json.
 """
 
 import json
@@ -28,13 +28,10 @@ import acrobot_env as E
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 acro = E.acro
-import matplotlib  # noqa: E402
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
 
 policy = SAC.load(os.path.join(HERE, "policies", "sac_swingup"), device="cpu")
 policy_robust = SAC.load(os.path.join(HERE, "policies", "sac_swingup_robust"), device="cpu")
-R, NPZ = {}, {}
+R = {}
 t0 = time.time()
 
 
@@ -118,44 +115,9 @@ def pyb(make_ctrl, start_deg=(3.0, 0.0), T=12.0):
 
 R["pybullet"] = {}
 for k, c in ctrls.items():
-    lg, s = pyb(c)
+    _, s = pyb(c)
     R["pybullet"][k] = s
-    for f, v in lg.items():
-        NPZ[f"{k}_{f}"] = v
 print("pybullet", R["pybullet"])
-np.savez_compressed(os.path.join(HERE, "video_data.npz"), **NPZ)
-
-# ----------------------------------------------------------------- figure
-plt.rcParams.update({"font.size": 8, "font.family": "serif", "axes.grid": True, "grid.alpha": 0.3})
-fig = plt.figure(figsize=(7.2, 4.4), layout="constrained")
-gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.05])
-axs = [fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1]), fig.add_subplot(gs[1, :])]
-cols = {"energy": "#2563eb", "rl": "#e46c12", "rl_robust": "#16a34a"}
-labels = {"energy": "energy swing-up", "rl": "RL, 1 kg only", "rl_robust": "RL, random masses"}
-for k in ctrls:
-    axs[0].plot(NPZ[f"{k}_t"], NPZ[f"{k}_E"], color=cols[k], label=labels[k])
-    axs[1].plot(NPZ[f"{k}_t"], NPZ[f"{k}_tau"], color=cols[k], lw=0.8)
-axs[0].axhline(E.E_TOP, color="k", ls=":", lw=0.8)
-axs[0].set_title("(a) energy, PyBullet from 3°"); axs[0].set_xlabel("time [s]"); axs[0].set_ylabel("E [J]")
-axs[0].legend(fontsize=6.5)
-axs[1].set_title("(b) elbow torque"); axs[1].set_xlabel("time [s]"); axs[1].set_ylabel("τ [N m]")
-cases = [("mass_minus40", "0.6 kg (−40%)"), ("mass_minus20", "0.8 kg (−20%)"), ("nominal", "1 kg (correct)"),
-         ("mass_plus20", "1.2 kg (+20%)"), ("mass_plus40", "1.4 kg (+40%)")]
-for xo in (0, 4):                                    # outside the robust policy's training range
-    axs[2].axvspan(xo - 0.5, xo + 0.5, color="0.92", zorder=0)
-axs[2].text(0, 50, "never practised", ha="center", fontsize=6, color="0.4")
-axs[2].text(4, 50, "never practised", ha="center", fontsize=6, color="0.4")
-axs[2].set_xlim(-0.5, 4.5)
-xs = np.arange(len(cases))
-for j, k in enumerate(ctrls):
-    v = [R[c][k]["held"] for c, _ in cases]
-    b = axs[2].bar(xs + (j - 1) * 0.27, v, 0.27, color=cols[k], label=labels[k])
-    axs[2].bar_label(b, fontsize=5.5, padding=1)
-axs[2].set_xticks(xs, [l for _, l in cases])
-axs[2].set_xlabel("true link masses (all controllers assume 1 kg; the robust policy practised on 0.7–1.3 kg)")
-axs[2].set_title("(c) held from 40 random starts"); axs[2].set_ylim(0, 62); axs[2].set_yticks(range(0, 41, 10))
-axs[2].legend(fontsize=6, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0))
-fig.savefig(os.path.join(HERE, "fig_compare.pdf"), bbox_inches="tight")
 p.disconnect(sim.cid)
 with open(os.path.join(HERE, "results.json"), "w") as fh:
     json.dump(R, fh, indent=1)

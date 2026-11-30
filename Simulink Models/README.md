@@ -78,13 +78,7 @@ These match the Python and MATLAB-script results in the reports (for example, th
 make_simulink_figures     % run from the MATLAB desktop: exports the diagrams (batch mode leaves block icons blank) and trajectories
 ```
 
-```bash
-../phase2/.venv/bin/python compare_with_python.py
-```
-
-- `make_simulink_figures.m` writes `final_submission/report_source/figures/slx_*.png` and `results/*.csv`.
-- `plot_simulink_results.py` draws one joint-angle (JT) and one torque plot per Simulink case from `results/*.csv` into `plots/` (or `--out DIR`).
-- `compare_with_python.py` re-simulates each case with the report's Python model and controllers (RK4, at most 0.1 ms per step, landing on the Simulink time points). It writes `results/comparison.json` and `final_submission/report_source/figures/fig_simulink.pdf`.
+- `make_simulink_figures.m` writes the model diagrams and `results/*.csv`.
 
 | Case | Max. difference, Simulink vs Python |
 |---|---|

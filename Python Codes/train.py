@@ -1,9 +1,9 @@
 """
 Train the SAC swing-up policy.
 
-    ../phase2/.venv/bin/python train.py [total_steps]             original policy (1 kg links only)
-    ../phase2/.venv/bin/python train.py [total_steps] --robust    robust policy
-    ../phase2/.venv/bin/python train.py [total_steps] --hold      robust policy + reward for holding
+    python train.py [total_steps]             original policy (1 kg links only)
+    python train.py [total_steps] --robust    robust policy
+    python train.py [total_steps] --hold      robust policy + reward for holding
 
 The robust policy differs in exactly two ways:
   1. every practice swing uses new random link masses, each in [0.7, 1.3] kg;

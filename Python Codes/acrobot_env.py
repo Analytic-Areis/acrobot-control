@@ -18,7 +18,7 @@ import gymnasium as gym
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "phase4"))
+sys.path.insert(0, HERE)
 import acrobot_phase4_design as d4  # noqa: E402
 
 acro = d4.acro

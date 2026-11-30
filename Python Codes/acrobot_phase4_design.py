@@ -26,7 +26,7 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "phase3"))
+sys.path.insert(0, HERE)
 import acrobot_phase3_design as d3  # noqa: E402
 
 acro = d3.acro

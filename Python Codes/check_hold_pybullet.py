@@ -1,6 +1,6 @@
 """PyBullet check of the hold-reward policy (second simulator, same harness as evaluate.py).
 
-    ../phase2/.venv/bin/python check_hold_pybullet.py
+    python check_hold_pybullet.py
 """
 import os
 

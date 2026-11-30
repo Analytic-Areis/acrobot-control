@@ -3,7 +3,7 @@ Phase 3 - controller designs and tools to measure how far from the equilibrium
 each one still works (region of attraction) with |tau| <= 20 N m.
 
 The model, linearization and PyBullet simulator are reused from Phase 2
-(../phase2/acrobot_phase2_sim.py). This module adds:
+(acrobot_phase2_sim.py). This module adds:
 
     * the chosen controller designs (one place, used by the dashboard, the
       results script and mirrored in the MATLAB code)
@@ -19,7 +19,7 @@ from scipy.linalg import solve_continuous_are
 from scipy.signal import place_poles
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "phase2"))
+sys.path.insert(0, HERE)
 import acrobot_phase2_sim as acro  # noqa: E402
 
 TAU_MAX = acro.TAU_MAX
